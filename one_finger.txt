@@ -1,0 +1,33 @@
+#include <Servo.h>
+
+Servo myServo;
+
+String data = "";
+int angle = 90;
+
+void setup() {
+  Serial.begin(115200);
+  myServo.attach(9);   // Servo signal pin
+  myServo.write(90);   // Initial position
+}
+
+void loop() {
+
+  while (Serial.available()) {
+    char c = Serial.read();
+
+    if (c == '\n') {
+      angle = data.toInt();
+
+      angle = constrain(angle, 0, 180);
+
+      myServo.write(angle);
+
+      data = "";   // clear buffer
+    }
+    else {
+      data += c;
+    }
+  }
+
+}

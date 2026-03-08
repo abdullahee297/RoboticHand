@@ -1,0 +1,49 @@
+#include <Servo.h>
+
+Servo thumb;
+Servo indexF;
+Servo middle;
+Servo ring;
+Servo pinky;
+
+String data = "";
+
+void setup()
+{
+  Serial.begin(115200);
+
+  thumb.attach(16);    // D0
+  indexF.attach(5);   // D1
+  middle.attach(4);   // D2
+  ring.attach(0);     // D3
+  pinky.attach(2);   // D4
+}
+
+void loop()
+{
+  while (Serial.available())
+  {
+    char c = Serial.read();
+
+    if (c == '\n')
+    {
+      int angles[5];
+
+      sscanf(data.c_str(), "%d,%d,%d,%d,%d",
+             &angles[0], &angles[1], &angles[2],
+             &angles[3], &angles[4]);
+
+      thumb.write(angles[0]);
+      indexF.write(angles[1]);
+      middle.write(angles[2]);
+      ring.write(angles[3]);
+      pinky.write(angles[4]);
+
+      data = "";
+    }
+    else
+    {
+      data += c;
+    }
+  }
+}
